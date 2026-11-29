@@ -11,7 +11,7 @@
 
 $ErrorActionPreference = "Continue"
 
-$Root = Join-Path $env:USERPROFILE "Security-Toolkit"
+$Root = (Get-Location).Path
 $Downloads = Join-Path $Root "Downloads"
 $Portable = Join-Path $Root "Portable"
 $Logs = Join-Path $Root "Logs"
