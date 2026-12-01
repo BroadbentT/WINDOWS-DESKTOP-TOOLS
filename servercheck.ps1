@@ -1,85 +1,65 @@
 
 Clear-Host
 
-Write-Host "==========================================" -ForegroundColor Cyan
-Write-Host "       SQL SERVER CONNECTION TESTER" -ForegroundColor Cyan
-Write-Host "==========================================" -ForegroundColor Cyan
-Write-Host ""
+Write-Host "===== UNIVERSAL SQL CONNECTION TEST =====" -ForegroundColor Cyan
 
-# Collect SQL connection details
 $Server = Read-Host "SQL Server / IP / Instance"
-$Database = Read-Host "Database name"
+$Database = Read-Host "Database"
 $Username = Read-Host "SQL Username"
-$SecurePassword = Read-Host "SQL Password" -AsSecureString
+$Password = Read-Host "SQL Password" -AsSecureString
 
-$ConnectTimeoutInput = Read-Host "Connection timeout in seconds [15]"
-$ApplicationName = Read-Host "Application name [PowerShell SQL Test]"
-$MinPoolSizeInput = Read-Host "Minimum pool size [0]"
+$Timeout = Read-Host "Connection timeout [15]"
+if (!$Timeout) { $Timeout = "15" }
 
-# Apply defaults
-if ([string]::IsNullOrWhiteSpace($ConnectTimeoutInput)) {
-    $ConnectTimeout = 15
-} else {
-    $ConnectTimeout = [int]$ConnectTimeoutInput
-}
+$AppName = Read-Host "Application name [PowerShell SQL Test]"
+if (!$AppName) { $AppName = "PowerShell SQL Test" }
 
-if ([string]::IsNullOrWhiteSpace($ApplicationName)) {
-    $ApplicationName = "PowerShell SQL Test"
-}
+$Pool = Read-Host "Minimum pool size [0]"
+if (!$Pool) { $Pool = "0" }
 
-if ([string]::IsNullOrWhiteSpace($MinPoolSizeInput)) {
-    $MinPoolSize = 0
-} else {
-    $MinPoolSize = [int]$MinPoolSizeInput
-}
-
-# Convert password for SQL connection
-$BSTR = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($SecurePassword)
+$Connection = $null
+$BSTR = [IntPtr]::Zero
 
 try {
-    $Password = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($BSTR)
+    $TimeoutValue = [int]$Timeout
+    $PoolValue = [int]$Pool
 
-    # Build connection string safely
+    if ($TimeoutValue -lt 1 -or $PoolValue -lt 0) {
+        throw "Invalid timeout or minimum pool size."
+    }
+
+    $BSTR = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($Password)
+    $PlainPassword = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($BSTR)
+
     $Builder = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
     $Builder["Data Source"] = $Server
     $Builder["Initial Catalog"] = $Database
     $Builder["User ID"] = $Username
-    $Builder["Password"] = $Password
-    $Builder["Connect Timeout"] = $ConnectTimeout
-    $Builder["Application Name"] = $ApplicationName
-    $Builder["Min Pool Size"] = $MinPoolSize
+    $Builder["Password"] = $PlainPassword
+    $Builder["Connect Timeout"] = $TimeoutValue
+    $Builder["Application Name"] = $AppName
+    $Builder["Min Pool Size"] = $PoolValue
     $Builder["Pooling"] = $false
     $Builder["Encrypt"] = $true
     $Builder["TrustServerCertificate"] = $true
 
-    $Connection = New-Object System.Data.SqlClient.SqlConnection
-    $Connection.ConnectionString = $Builder.ConnectionString
+    $Connection = New-Object System.Data.SqlClient.SqlConnection($Builder.ConnectionString)
 
-    Write-Host ""
-    Write-Host "Testing SQL connection..." -ForegroundColor Yellow
-    Write-Host "Server   : $Server"
-    Write-Host "Database : $Database"
-    Write-Host ""
+    Write-Host "`nConnecting to $Server..." -ForegroundColor Yellow
 
-    $StartTime = Get-Date
+    $Timer = [System.Diagnostics.Stopwatch]::StartNew()
 
-    # Connection test only - NO SQL QUERY
     $Connection.Open()
 
-    $Elapsed = ((Get-Date) - $StartTime).TotalSeconds
+    $Timer.Stop()
 
-    Write-Host "==========================================" -ForegroundColor Green
-    Write-Host "       CONNECTION SUCCESSFUL" -ForegroundColor Green
-    Write-Host "==========================================" -ForegroundColor Green
-    Write-Host "Server       : $Server"
-    Write-Host "Database     : $Database"
-    Write-Host "Time Taken   : $([math]::Round($Elapsed, 2)) seconds"
+    Write-Host "`nCONNECTION SUCCESSFUL" -ForegroundColor Green
+    Write-Host "Server: $Server"
+    Write-Host "Database: $Database"
+    Write-Host "Connection time: $($Timer.Elapsed.TotalSeconds) seconds"
 }
 catch {
-    Write-Host ""
-    Write-Host "==========================================" -ForegroundColor Red
-    Write-Host "       CONNECTION FAILED" -ForegroundColor Red
-    Write-Host "==========================================" -ForegroundColor Red
+    Write-Host "`nCONNECTION FAILED" -ForegroundColor Red
     Write-Host "Error: $($_.Exception.GetBaseException().Message)" -ForegroundColor Red
 }
 finally {
@@ -94,6 +74,6 @@ finally {
         [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($BSTR)
     }
 
+    $PlainPassword = $null
     $Password = $null
-    $SecurePassword = $null
 }
