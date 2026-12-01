@@ -1,72 +1,41 @@
 
-Clear-Host
+# SQL Server connection test
 
-Write-Host "===== UNIVERSAL SQL CONNECTION TEST =====" -ForegroundColor Cyan
-
-$Server = Read-Host "SQL Server / IP / Instance"
-$Database = Read-Host "Database"
-$Username = Read-Host "SQL Username"
+$Server = Read-Host "SQL Server IP or hostname"
+$Database = Read-Host "Database name"
+$Username = "VPNUser"
 $Password = Read-Host "SQL Password" -AsSecureString
+$AppName = "PowerShell-Connection-Test"
+$Timeout = 5
 
-$Timeout = Read-Host "Connection timeout [15]"
-if (!$Timeout) { $Timeout = "15" }
-
-$AppName = Read-Host "Application name [PowerShell SQL Test]"
-if (!$AppName) { $AppName = "PowerShell SQL Test" }
-
-$Pool = Read-Host "Minimum pool size [0]"
-if (!$Pool) { $Pool = "0" }
-
-$Connection = $null
-$BSTR = [IntPtr]::Zero
+# Convert secure password for SQL connection
+$BSTR = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($Password)
 
 try {
-    $TimeoutValue = [int]$Timeout
-    $PoolValue = [int]$Pool
+    $PlainPassword = [Runtime.InteropServices.Marshal]::PtrToStringAuto($BSTR)
 
-    if ($TimeoutValue -lt 1 -or $PoolValue -lt 0) {
-        throw "Invalid timeout or minimum pool size."
-    }
+    $ConnectionString = "Data Source=tcp:$Server,1433;Initial Catalog=$Database;User ID=$Username;Password=$PlainPassword;Application Name=$AppName;Connect Timeout=$Timeout;Min Pool Size=0;"
 
-    $BSTR = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($Password)
-    $PlainPassword = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($BSTR)
+    $Connection = New-Object System.Data.SqlClient.SqlConnection
+    $Connection.ConnectionString = $ConnectionString
 
-    $Builder = New-Object System.Data.SqlClient.SqlConnectionStringBuilder
-    $Builder["Data Source"] = $Server
-    $Builder["Initial Catalog"] = $Database
-    $Builder["User ID"] = $Username
-    $Builder["Password"] = $PlainPassword
-    $Builder["Connect Timeout"] = $TimeoutValue
-    $Builder["Application Name"] = $AppName
-    $Builder["Min Pool Size"] = $PoolValue
-    $Builder["Pooling"] = $false
-    $Builder["Encrypt"] = $true
-    $Builder["TrustServerCertificate"] = $true
-
-    $Connection = New-Object System.Data.SqlClient.SqlConnection($Builder.ConnectionString)
-
-    Write-Host "`nConnecting to $Server..." -ForegroundColor Yellow
-
-    $Timer = [System.Diagnostics.Stopwatch]::StartNew()
+    Write-Host "`nTesting SQL Server connection..." -ForegroundColor Cyan
 
     $Connection.Open()
 
-    $Timer.Stop()
-
-    Write-Host "`nCONNECTION SUCCESSFUL" -ForegroundColor Green
+    Write-Host "`nSUCCESS: SQL Server login successful." -ForegroundColor Green
     Write-Host "Server: $Server"
     Write-Host "Database: $Database"
-    Write-Host "Connection time: $($Timer.Elapsed.TotalSeconds) seconds"
+    Write-Host "Authentication: SQL Login"
+
+    $Connection.Close()
 }
 catch {
-    Write-Host "`nCONNECTION FAILED" -ForegroundColor Red
-    Write-Host "Error: $($_.Exception.GetBaseException().Message)" -ForegroundColor Red
+    Write-Host "`nFAILED: SQL Server connection unsuccessful." -ForegroundColor Red
+    Write-Host $_.Exception.Message -ForegroundColor Yellow
 }
 finally {
     if ($Connection) {
-        if ($Connection.State -eq 'Open') {
-            $Connection.Close()
-        }
         $Connection.Dispose()
     }
 
@@ -75,5 +44,4 @@ finally {
     }
 
     $PlainPassword = $null
-    $Password = $null
 }
