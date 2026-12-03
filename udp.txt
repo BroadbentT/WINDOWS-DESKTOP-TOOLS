@@ -1,0 +1,15 @@
+# Nmap 7.92 scan initiated Thu Dec  3 12:13:48 2026 as: C:\\Users\\AAMUN2\\Downloads\\nmap-7.92-win32\\nmap-7.92\\nmap.exe -sUV --top-ports 200 -oN udp.txt cmsservicesuat1.crawco.com
+Nmap scan report for cmsservicesuat1.crawco.com (10.1.150.71)
+Host is up (0.079s latency).
+Not shown: 199 open|filtered udp ports (no-response)
+PORT   STATE SERVICE VERSION
+53/udp open  domain  (generic dns response: SERVFAIL)
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port53-UDP:V=7.92%I=7%D=12/3%Time=6B115D0C%P=i686-pc-windows-windows%r(
+SF:DNSVersionBindReq,1E,"\0\x06\x81\x02\0\x01\0\0\0\0\0\0\x07version\x04bi
+SF:nd\0\0\x10\0\x03")%r(DNSStatusRequest,C,"\0\0\x94\0\0\0\0\0\0\0\0\0")%r
+SF:(NBTStat,32,"\x80\xf0\x80\x12\0\x01\0\0\0\0\0\0\x20CKAAAAAAAAAAAAAAAAAA
+SF:AAAAAAAAAAAA\0\0!\0\x01");
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Dec  3 12:30:43 2026 -- 1 IP address (1 host up) scanned in 1015.10 seconds
