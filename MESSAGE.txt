@@ -1,0 +1,52 @@
+              BCore, Version=3.9.4044.21051, Culture=neutral, PublicKeyToken=null   NSystem.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089   
+Core.Response   _Data_OutputParameters
+_SqlErrors_SQLReturnValue System.Data.DataSet   ~System.Collections.Generic.List`1[[Core.RequestParameter, Core, Version=3.9.4044.21051, Culture=neutral, PublicKeyToken=null]]vSystem.Collections.Generic.List`1[[Core.SQLError, Core, Version=3.9.4044.21051, Culture=neutral, PublicKeyToken=null]]   	   	   	          System.Data.DataSet   DataSet.RemotingVersion	XmlSchema
+XmlDiffGramSystem.Version   	       <?xml version="1.0" encoding="utf-16"?>
+<xs:schema id="NewDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+  <xs:element name="NewDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="_SystemDefault_Fetch">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="bof" type="xs:boolean" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="eof" type="xs:boolean" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="Code" type="xs:string" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="Description" type="xs:string" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="FrenchDescription" type="xs:string" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="Value" type="xs:string" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="CacheLifespan" type="xs:int" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="CreatedBy" type="xs:string" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="CreatedDate" msdata:DateTimeMode="Unspecified" type="xs:dateTime" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="CreatedByNetworkID" type="xs:string" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="LastChangedBy" type="xs:string" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="LastChangedDate" msdata:DateTimeMode="Unspecified" type="xs:dateTime" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="LastChangedByNetworkID" type="xs:string" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="UTCCreatedDate" msdata:DateTimeMode="Unspecified" type="xs:dateTime" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="UTCLastChangedDate" msdata:DateTimeMode="Unspecified" type="xs:dateTime" msdata:targetNamespace="" minOccurs="0" />
+              <xs:element name="ApplicationID" type="xs:string" msdata:targetNamespace="" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>	   <diffgr:diffgram xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:diffgr="urn:schemas-microsoft-com:xml-diffgram-v1"><NewDataSet><_SystemDefault_Fetch diffgr:id="_SystemDefault_Fetch1" msdata:rowOrder="0"><bof>false</bof><eof>false</eof><Code>VALID_DOMAINS</Code><Description>A pipe (|) separated list of the Windows Domains for users that can log into this system.</Description><Value>CDORAV00|Headdom00</Value><CacheLifespan>-1</CacheLifespan><CreatedDate>2015-02-21T00:10:14</CreatedDate><LastChangedBy>ATTHAN    </LastChangedBy><LastChangedDate>2015-02-21T01:02:08</LastChangedDate><LastChangedByNetworkID>ATTHAN@CNTXPTKR70</LastChangedByNetworkID><UTCLastChangedDate>2015-02-21T06:02:08</UTCLastChangedDate><ApplicationID>CMS2      </ApplicationID></_SystemDefault_Fetch></NewDataSet></diffgr:diffgram>   ~System.Collections.Generic.List`1[[Core.RequestParameter, Core, Version=3.9.4044.21051, Culture=neutral, PublicKeyToken=null]]   _items_size_version  Core.RequestParameter[]   	
+              vSystem.Collections.Generic.List`1[[Core.SQLError, Core, Version=3.9.4044.21051, Culture=neutral, PublicKeyToken=null]]   _items_size_version  Core.SQLError[]   	
+             System.Version   _Major_Minor_Build	_Revision            
+           Core.RequestParameter    
+          
+Core.SQLError   
+Core.SQLError     _Number_Message_State_Class
+_Procedure
+_LineNumber _Server           
+   (SP: _SystemDefault_Fetch (VALID_DOMAINS)          _SystemDefault_Fetch	      %DKATLDBSVCMS004.CDORAV00.CRAWCO.LOCAL    
+        
+    
+    
+        
+    
+    
+        
+    
+
