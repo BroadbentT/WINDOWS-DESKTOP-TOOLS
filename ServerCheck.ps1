@@ -7,9 +7,9 @@
 # No SQL writes, schema changes, or configuration changes.
 # ==========================================================
 
-$Server   = "DKATLDBSVCMS004.CDORAV00.CRAWCO.LOCAL"
-$Database = "CMSUAT1"
-$Username = "VPNUser"
+$Server   = ""
+$Database = ""
+$Username = ""
 $Port     = 1433
 
 Write-Host "`n==========================================" -ForegroundColor Cyan
@@ -180,22 +180,18 @@ SELECT
     # 7. SA ACCOUNT STATUS
     # ------------------------------------------------------
 
-    Show-ReadOnlyTest "7. BUILT-IN SA ACCOUNT STATUS" @"
+    Show-ReadOnlyTest "7. ALL DATABASES" @"
 SELECT
-    name AS LoginName,
-    type_desc AS LoginType,
-    is_disabled AS IsDisabled,
-    CASE
-        WHEN is_disabled = 1 THEN 'DISABLED'
-        ELSE 'ENABLED'
-    END AS AccountStatus,
-    default_database_name AS DefaultDatabase,
-    is_policy_checked AS PasswordPolicyEnabled,
-    is_expiration_checked AS PasswordExpirationEnabled
-FROM sys.server_principals
-LEFT JOIN sys.sql_logins
-    ON sys.server_principals.sid = sys.sql_logins.sid
-WHERE sys.server_principals.sid = 0x01;
+    name AS DatabaseName,
+    database_id AS DatabaseID,
+    state_desc AS DatabaseStatus,
+    recovery_model_desc AS RecoveryModel,
+    compatibility_level AS CompatibilityLevel,
+    user_access_desc AS UserAccess,
+    is_read_only AS IsReadOnly,
+    create_date AS CreatedDate
+FROM sys.databases
+ORDER BY name;
 "@
 
     # ------------------------------------------------------
